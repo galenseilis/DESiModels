@@ -5,7 +5,9 @@ description = "Ready-to-use discrete event simulation models."
 authors = [
     {name = "galenseilis", email = "galen.seilis@seilis.ca"},
 ]
-dependencies = []
+dependencies = [
+    "desimpy>=0.48.0",
+]
 requires-python = ">=3.12"
 readme = "README.md"
 license = {text = "Apache-2.0"}

@@ -31,6 +31,7 @@ class MMc:
         self.servers = [None] * self.num_servers  # Track server status
         self.total_customers = 0  # Total customers processed
         self.total_wait_time = 0.0  # Accumulated wait time
+        self.event_log = []  # Populated by run()
 
     def schedule_arrival(self):
         """Schedule the next customer arrival."""
@@ -95,6 +96,11 @@ class MMc:
             self.start_service(next_customer, server_id)
 
     def run(self):
-        """Run the M/M/c queue simulation."""
+        """Run the M/M/c queue simulation.
+
+        Returns the event log produced by the underlying DESimpy environment
+        and stores it on ``self.event_log``.
+        """
         self.schedule_arrival()  # Schedule the first arrival
-        return self.scheduler.run_until_max_time(self.max_time)  # Run until max_time
+        self.event_log = self.scheduler.run_until_max_time(self.max_time)
+        return self.event_log
