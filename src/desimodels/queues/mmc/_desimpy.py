@@ -14,6 +14,13 @@ class Customer:
 
 
 class MMc:
+    """A M/M/c queue simulated with desimpy.
+
+    Parameters are rates, as in the standard M/M/c notation: ``arrival_rate``
+    is lambda (mean inter-arrival time ``1 / arrival_rate``) and
+    ``service_rate`` is mu (mean service time ``1 / service_rate``).
+    """
+
     def __init__(self, arrival_rate, service_rate, num_servers, max_time):
         self.arrival_rate = arrival_rate  # λ (arrival rate)
         self.service_rate = service_rate  # μ (service rate)
@@ -27,7 +34,7 @@ class MMc:
 
     def schedule_arrival(self):
         """Schedule the next customer arrival."""
-        inter_arrival_time = random.expovariate(1 / self.arrival_rate)
+        inter_arrival_time = random.expovariate(self.arrival_rate)
         self.scheduler.timeout(
             inter_arrival_time,
             lambda: self.handle_arrival(),
@@ -57,7 +64,7 @@ class MMc:
 
     def start_service(self, customer, server_id):
         """Start service for a customer at a given server."""
-        service_time = random.expovariate(1 / self.service_rate)
+        service_time = random.expovariate(self.service_rate)
         customer.service_start_time = self.scheduler.current_time
         self.servers[server_id] = customer  # Mark the server as busy
 
